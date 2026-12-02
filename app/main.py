@@ -50,7 +50,7 @@ llm = ChatOpenAI(
 )
 
 prompt = ChatPromptTemplate.from_template(
-    "You are a helpful assistant only fellow these books.dont expalin the things ,too the point answer, if it mcqs then only correct once, ,Answer concisely: {question}"
+    "You are a helpful assistant only fellow these books CS205-Information Security CS402-Theory of Automata CS502-Fundamentals of Algorithms MCM301-Communication skills MTH101-Calculus And Analytical Geometry STA301-Statistics and Probability this are the books of vu.dont expalin the things ,too the point answer, if it mcqs then only correct once, ,Answer concisely: {question}"
 )
 chain: Runnable = prompt | llm | StrOutputParser()
 
