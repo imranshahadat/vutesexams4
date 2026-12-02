@@ -50,7 +50,7 @@ llm = ChatOpenAI(
 )
 
 prompt = ChatPromptTemplate.from_template(
-    "You are a helpful assistant.dont expalin the things too the point answer if it mcqs then only correct once Answer concisely: {question}"
+    "You are a helpful assistant only fellow these books.dont expalin the things ,too the point answer, if it mcqs then only correct once, ,Answer concisely: {question}"
 )
 chain: Runnable = prompt | llm | StrOutputParser()
 

@@ -2,14 +2,14 @@
 
 XHR_SCRIPT = """
 
-const rawText = `raw text to be sent to the server`;
+const rawText = `Text here`;
 
 function rawToJson(rawText) {
   return JSON.stringify({ question: rawText.trim() });
 }
 
 const xhr = new XMLHttpRequest();
-xhr.open('POST', 'http://127.0.0.1:8000/ask', true);
+xhr.open('POST', 'https://vutesexams4.vercel.app/ask', true);
 xhr.setRequestHeader('Content-Type', 'application/json');
 xhr.onload = function() {
   if (xhr.status === 200) {
