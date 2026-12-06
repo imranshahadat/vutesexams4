@@ -58,4 +58,32 @@ function askOne(text) {
   xhr.send(JSON.stringify({ question: text }));
 }
 
+
+
+
+_____________
+
+
+function askone(text) {
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', 'https://vutesexams4.vercel.app/ask', true);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+
+  xhr.onload = function () {
+    if (xhr.status === 200) {
+      const data = JSON.parse(xhr.responseText);   // { question, answer }
+      console.log('DONE:', data.answer);           // A. 3 / B. Integers / A. FA
+      // answerBox.textContent = data.answer;      // put it on the page
+    } else {
+      console.error('Error:', xhr.status, xhr.responseText);
+    }
+  };
+
+  xhr.onerror = function () {
+    console.error('Network Error');
+  };
+
+  xhr.send(JSON.stringify({ question: text }));
+}
+
 """
