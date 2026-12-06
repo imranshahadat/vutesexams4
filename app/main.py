@@ -42,7 +42,7 @@ app.add_middleware(
 GATEWAY_BASE_URL = "https://ai-gateway.vercel.sh/v1"
 
 llm = ChatOpenAI(
-    model="openai/gpt-4o-mini",
+    model="openai/gpt-oss-120b",
     api_key=os.getenv("AI_GATEWAY_API_KEY"),
     base_url=GATEWAY_BASE_URL,
     temperature=0,
