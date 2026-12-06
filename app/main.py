@@ -77,8 +77,6 @@ class Question(BaseModel):
     def not_empty(cls, v: str) -> str:
         if not v.strip():
             raise ValueError("Question must not be empty")
-        if len(v) > 4096:
-            raise ValueError("Question exceeds max length of 4096 chars")
         return v.strip()
 
 class Answer(BaseModel):
