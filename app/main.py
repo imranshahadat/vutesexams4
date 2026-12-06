@@ -22,8 +22,6 @@ from langchain_core.exceptions import (
     ModelAPIError,
 )
 
-from fastapi.responses import StreamingResponse
-
 load_dotenv()  # ← loads .env into os.environ
 
 logging.basicConfig(level=logging.INFO)
@@ -48,7 +46,7 @@ llm = ChatOpenAI(
     api_key=os.getenv("AI_GATEWAY_API_KEY"),
     base_url=GATEWAY_BASE_URL,
     temperature=0,
-    max_tokens=1200,
+    max_tokens=1500,
     max_retries=2,
 )
 
@@ -153,6 +151,7 @@ async def ask(q: Question):
     return Answer(question=q.question, answer=result)
 
 
+from fastapi.responses import StreamingResponse
 @app.post("/ask/stream")
 async def ask_stream(q: Question):
     async def gen():

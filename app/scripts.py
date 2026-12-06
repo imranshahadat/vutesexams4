@@ -24,8 +24,8 @@ function askone(text) {
 
 
 
-_____________________
 
+___________
 
 
 function askOne(text) {
